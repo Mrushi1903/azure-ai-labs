@@ -239,6 +239,8 @@ response = openai_client.responses.create(
 print(f"Response output: {response.output_text}")
 ```
 
+A runnable version lives at [`client/call_agent.py`](./client/call_agent.py) — the same code, adapted to read the endpoint from a `FOUNDRY_PROJECT_ENDPOINT` environment variable instead of hardcoding it as a string literal. In a file that lives in a git repo, a hardcoded endpoint is a leak waiting to happen: you paste your real one in to test, then forget it's there when you commit.
+
 **Two mechanics worth internalizing:**
 
 **No key-based auth.** Project connections require an Entra ID identity — `DefaultAzureCredential` resolves managed identity in Azure, `az login` locally. Projects can contain privileged resources, so identity-based auth is mandatory rather than a best practice. Note the contrast with the project home page, which *does* surface an API key — that key is for direct model endpoints, not project-scoped agent calls.
